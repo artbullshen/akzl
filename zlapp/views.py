@@ -301,8 +301,9 @@ def features(request):
 
 def features11(request):
     """三餐四季栏目一：安康"""
+    topic = Topic.objects.get(id=3)
     news = News.objects.order_by('-date_added').all()[:10]
-    context = {'news':news}
+    context = {'news':news,  'topic':topic}
 
     return render(request, 'zlapp/features11.html', context)
 
