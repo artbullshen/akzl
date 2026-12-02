@@ -78,56 +78,61 @@
   </div>
 
   {% for topic in topics %}
-
     <div class="card">
 
-    <div class="card-header">
+      <div class="card-header">
 
-      <h5 class="chinese-text">
-        <p>主题：{{ topic }}
-        <small>{{ topic.date_added }}</small>
-        </p>
-        <h6>现有留言：{{ topic.entry_set.all|length }}条, ID：{{ topic.id }}
-        <a href="{% url 'zlapp:new_entry' topic.id %}">我有话要说</a>
-        </h6>
+        <h5 class="chinese-text">
+          <p>主题{{ forloop.counter }}：{{ topic }}
+            <small>{{ topic.date_added }}</small>
+          </p>
+          <h6>现有留言：{{ topic.entry_set.all|length }}条, ID：{{ topic.id }}
+            <a href="{% url 'zlapp:new_entry' topic.id %}">我有话要说</a>
+          </h6>
 
-      </h5>
-    </div>
-
-    <div class="card-body">
-    <p class="chinese-text">
-      <ul>
-      {% for entry in topic.entry_set.all|dictsortreversed:"id" %}
-        <li>
-          <p> {{ entry.name }} {{ entry.ip }} {{ entry.date_added }}</p>
-          <p> {{ entry.text }} </p>
-        </li>
-      {% empty %}
-        <li>该主题内还没有留言！留言请点击进入：</li>
-
-      {% endfor %}
-      </ul>
-
-    </p>
-    </div>
-
-    <div class="card-footer">
-      <h6 class="text-center">
-      <div class="row justify-content-around bg-light ">
-        <a href="#">①分享{{20}}</a>
-        <a href="#">②评论{{ topic.entry_set.all|length }}</a>
-        <a href="#">③点赞 {{5}}</a>
-        <a href="#">★收藏   {{3}}</a>
+        </h5>
       </div>
-      </h6>
+
+      <div class="card-body">
+        <a href="#de{{forloop.counter}}"  data-toggle="collapse">折叠</a>
+        <div id="de{{forloop.counter}}" class="collapse">
+          <p>这是一个折叠测试！！！</p>
+        </div>
+
+
+        <a href="#demo{{forloop.counter}}" class="btn btn-primary" data-toggle="collapse">显示本主题全部评论</a>
+        
+        <div id="demo{{forloop.counter}}" class="collapse">
+              
+          <p class="chinese-text">
+            <ul>
+              {% for entry in topic.entry_set.all|dictsortreversed:"id" %}
+              <li>
+                <p> {{ entry.name }} {{ entry.ip }} {{ entry.date_added }}</p>
+                <p> {{ entry.text }} </p>
+              </li>
+              {% empty %}
+              <li>该主题内还没有留言！留言请点击进入：</li>
+
+              {% endfor %}
+            </ul>
+          </p>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <h6 class="text-center">
+        <div class="row justify-content-around bg-light ">
+          <a href="#">①分享{{20}}</a>
+          <a href="#">②评论{{ topic.entry_set.all|length }}</a>
+          <a href="#">③点赞 {{5}}</a>
+          <a href="#">★收藏   {{3}}</a>
+        </div>
+        </h6>
+      </div>
     </div>
-  </div>
 
   {% endfor %}
-
-
-
-
 
   <p></p>
 
