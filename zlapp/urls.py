@@ -80,6 +80,11 @@ urlpatterns = [
     path('topics/', views.topics, name='topics'),
     # 特定topic的详细页面。
     path('topics/<int:topic_id>/', views.topic, name='topic'),
+
+    # 特定topic的点赞增加程序。
+    path('topic_likes/<int:topic_id>/', views.topic, name='topic_likes'),
+
+
     
     path('new_topic/', views.new_topic, name='new_topic'),
 
@@ -101,6 +106,11 @@ urlpatterns = [
     path('edit_news/', views.edit_news, name='edit_news'),
     path('edit_new/<int:new_id>/', views.edit_new, name='edit_new'),
     path('del_new/', views.del_new, name='del_new'),
+
+
+    # 点赞功能：给指定topic增加新entry，并且采用两个参数的方法。
+    path('like_topic/', views.like_topic, name='like_topic'),
+    
 
     # 测试：给指定topic增加新entry，并且采用两个参数的方法。
     path('test/<str:topic_url>/<int:topic_id>/', views.test, name='test'),

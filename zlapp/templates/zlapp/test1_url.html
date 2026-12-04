@@ -1,10 +1,33 @@
 # A simple web application.
 
 {% block title %}
-这个测试页用于链接传递参数测试
+这个测试页用于链接传递参数测试.
 {% endblock %}
 
-<h1>网站介绍</h1>
+<h1>现在用来测试点赞功能</h1>
+<h3>
+  1983年7月31日，汉江暴发特大洪涝灾害。滚滚洪流瞬间吞噬了安康老城区。 幸运的是，张岭因地势较高，成为少有的安全避风港。彼时的水电三局职工，虽多为异乡来客，却早已将安康视为第二故乡。面对同胞受难，他们从未想过偏安一隅。这份与安康休戚与共的深情，化作挺身而出的勇气，水电三局迅速部署各单位组建抢险救灾突击队，1000余名职工义无反顾地奔赴被洪水围困的老城区，分片开展生死救援，累计从洪水中救出被困灾民2000多人。 与此同时，张岭全面敞开怀抱：医院、学校、食堂……所有服务设施尽数开放，紧急组建9个灾民接待站，为7000多名受灾群众遮风挡雨。三局职工医院全员上阵，累计接诊8000余人次；职工食堂连夜赶制2.91万公斤熟食，分发到受灾群众手中。
+
+洪水退去，水电三局再次主动扛起责任，毅然承担了安康城区灾后现场清理的任务。抽排积水、清理垃圾、平整场地……在废墟上，水电三局的建设者们用双手刨开泥泞，为安康老城区重启新生之路。 这份患难之时的鼎力相助，深深镌刻在安康人的集体记忆里，成为张岭与安康、三局人与本地人之间无法割舍的情感纽带，也为这片土地的工业底色，增添了最温暖的人文光芒。
+
+
+</h3>
+
+<p>主题：{{ topic }}</p>
+<p>主题ID:{{ topic.id }}</p>
+<p>创建日期：{{ topic.date_added }}</p>
+
+<span id="like-count">点赞数：{{ topic.likes }}</span>
+
+<div id="dz1">设定的锚点</div>
+<form action="{% url 'zlapp:test1'  %}" method="post">
+  {% csrf_token %}
+  
+  <button type="submit">点赞</button>
+  {{topic.likes}}
+</form>
+
+
 <p>
 <a href="{% url 'zlapp:test' 'zlapp:zhangling21' 7  %}">我也要写评论 </a>
   {{result}}
@@ -13,6 +36,42 @@
 <p>现在进行网页的测试，路由关系还有些混乱。</p>
 <p>这是一个测试页面！！！！</p>
 
+// ==================== 2. 刷新后保持滚动位置 ====================
+   <script>     
+         (function() {
+            const PAGE_KEY = 'scrollPosition_' + window.location.pathname;
+            
+            // 防抖函数
+            function debounce(func, wait) {
+                let timeout;
+                return function(...args) {
+                    clearTimeout(timeout);
+                    timeout = setTimeout(() => func.apply(this, args), wait);
+                };
+            }
+            
+            // 保存滚动位置
+            const saveScrollPosition = debounce(() => {
+                localStorage.setItem(PAGE_KEY, window.scrollY);
+            }, 200);
+            
+            // 页面加载时恢复位置
+            window.addEventListener('load', () => {
+                const savedPosition = localStorage.getItem(PAGE_KEY);
+                if (savedPosition) {
+                    window.scrollTo(0, parseInt(savedPosition, 10));
+                }
+            });
+            
+            // 监听滚动事件
+            window.addEventListener('scroll', saveScrollPosition);
+            
+            // 页面卸载时清除（可选，如需清除可取消注释）
+            // window.addEventListener('beforeunload', () => {
+            //     localStorage.removeItem(PAGE_KEY);
+            // });
+        })();
+    </script>
 
 
 

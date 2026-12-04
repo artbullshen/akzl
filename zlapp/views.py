@@ -1,5 +1,7 @@
 from django.shortcuts import render, redirect
 
+from django.http import JsonResponse
+
 
 from django.urls import reverse
 from django.contrib.auth.decorators import login_required
@@ -12,7 +14,7 @@ from .forms import TopicForm, EntryForm, NewsForm
 
 def index(request):
     """张岭主页"""
-    news = News.objects.order_by('-date_added').all()[:7]
+    news = News.objects.order_by('-date_added').all()[:8]
 
     context = {'news':news}
 
@@ -447,6 +449,21 @@ def topic(request, topic_id):
 
     return render(request, 'zlapp/topic.html', context)
 
+def topic_likes(request):
+    """给指定的主题点赞（JSON程序段）"""
+    topic = Topic.objects.get(id=1)  # 根据id号获得指定主题。
+    print("before"+topic.likes)
+    topic.likes += 1    # 指定主题的likes（点赞）字段数加1
+    print("after"+topic.likes)
+    topic.save()        # 保存主题
+        
+    context = {'topic':topic}
+
+    return render(request, 'zlapp/zhangling1.html', context)
+
+
+
+
 def topic_2(request, topic_id):
     """News部分"""
     news = News.objects.order_by('-date_added')
@@ -614,6 +631,34 @@ def del_new(request):
     """删除某一消息。"""
     return
 
+# @csrf_exempt  # 不登录场景，可省略 CSRF 验证（生产环境建议保留）
+# @require_http_methods(["POST"])
+def like_topic(request):
+    """点赞接口（不记录用户，只计数）"""
+    try:
+        topic = Topic.objects.get(id=1)
+        print(topic)
+        topic.likes = getattr(topic, 'likes', 0) + 1
+        print(topic.likes)
+
+        topic.save(update_fields=['likes'])
+        
+        """
+        return JsonResponse({
+            'success': True,
+            'likes': topic.likes
+        })
+        """
+    except Topic.DoesNotExist:
+        return JsonResponse({'success': False, 'error': '评论主题不存在'}, status=404)
+    
+    context = {'topic':topic}
+    return render(request, 'zlapp/zhangling1.html', context) # 返回结果
+
+    
+
+
+
 def test(request, topic_url, topic_id):
     """测试页面"""
     print(topic_url) # parm1)
@@ -623,9 +668,24 @@ def test(request, topic_url, topic_id):
     return render(request, 'zlapp/test.html', {'result':result}) # 返回结果
 
 def test1(request):
-    """测试页面"""
-    print("test1") # 输出结果
+    """测试点赞程序段的页面"""
+    topic = Topic.objects.get(id=1)
+    print(topic.likes)
+    topic.likes -= 1
+    print(topic.likes)
+    topic.save()
+   
+
+    context = {'topic':topic}
+
+    # return JsonResponse({'like_count': topic.likes})
+
+    # return redirect('zlapp:test1_url') + '#dz1'
+
+
+    # return render(request, 'zlapp/test1_url.html#dz1', context)
     
-    return render(request, 'zlapp/test1_url.html') # 返回结果
+    # print(topic) # 输出结果
+    return render(request, 'zlapp/zhangling1.html', context) # 返回结果
 
 
