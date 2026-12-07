@@ -4,7 +4,7 @@
 
 
 {% block cemian1 %}
-  <h5 class="chinese-text">岭上岁月</h5>
+  <h5  class="chinese-text">岭上岁月</h5>
       <hr class="d-sm-none">
       <ul class="nav nav-pills flex-column">
         <li class="nav-item">
@@ -67,8 +67,8 @@
 
 {% block main1 %}
 
-<div class="container">
-  <div id="zl1">
+<div id="zl1" class="container">
+  <div >
     <h5 class="text-center">岭上岁月：由“临时”到“永久”的基建部落--张岭。</h5>
   </div>
 
@@ -214,29 +214,16 @@
     <div class="card-footer">
       <h6 class="text-center">
         <div class="row justify-content-around bg-light ">
-
-          <form action="{% url 'zlapp:like_topic' %}" method="post">
-            {% csrf_token %}
-            <button type="submit">点赞测试</button>
-          </form>
-
-          <a href="{% url 'zlapp:news' %}">①点赞 {{topic.likes}}</a>
-          <a href="{% url 'zlapp:topic'  topic.id %}">②评论{{ topic.entry_set.all|length }}</a>
-          <a href="{% url 'zlapp:news' %}">③分享{{20}}</a>
+          <a href="{% url 'zlapp:like' 'zlapp:zhangling1' topic.id  %}">点赞{{topic.likes}} </a>
+          <a href="{% url 'zlapp:topic'  topic.id %}">评论{{ topic.entry_set.all|length }}</a>
+        
         </div>
       </h6>
     </div>
 
-    
-
-
-  </div>
-
-  <p></p>
-
-  <script>     
+      <!-- ==================== 2. 刷新后保持滚动位置 ====================-->
+   <script>     
     (function() {
-
        const PAGE_KEY = 'scrollPosition_' + window.location.pathname;
        
        // 防抖函数
@@ -265,11 +252,20 @@
        window.addEventListener('scroll', saveScrollPosition);
        
        // 页面卸载时清除（可选，如需清除可取消注释）
-       // window.addEventListener('beforeunload', () => {
-       //     localStorage.removeItem(PAGE_KEY);
-       // });
-    })();
-  </script>
+       //window.addEventListener('beforeunload', () => {
+       //   localStorage.removeItem(PAGE_KEY);
+       //});
+      })();
+    </script>
+
+    
+
+
+  </div>
+
+  <p></p>
+
+  
 
   <p> </p>
 
@@ -287,7 +283,7 @@
 
       <div class="row justify-content-around bg-light ">
         <a href="{% url 'zlapp:index' %}">返回首页</a>
-        <a href="{% url 'zlapp:zhangling1' %}">返回本页页首</a>
+        <a href="{% url 'zlapp:zhangling1' %}#zl1">返回本页页首</a>
         <a href="{% url 'zlapp:new_entry'  topic.id   %}">我也要写评论 </a>
         <a href="{% url 'zlapp:topic' topic.id %}">查看全部评论</a>
       </div>
@@ -327,7 +323,7 @@
       <h6 class="text-center">
         <div class="row justify-content-around bg-light ">
           <a href="{% url 'zlapp:index' %}">返回首页</a>
-          <a href="{% url 'zlapp:zhangling1' %}">返回本页页首</a>
+          <a href="{% url 'zlapp:zhangling1' %}#zl1">返回本页页首</a>
           <a href="{% url 'zlapp:new_entry' topic.id  %}">我也要写评论 </a>
           <a href="{% url 'zlapp:topic' topic.id %}">查看全部评论</a>
         </div>

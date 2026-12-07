@@ -1,18 +1,35 @@
 # A simple web application.
 
-{% block title %}这是一个测试用的网页
+{% block title %}
+
+这是一个测试用的网页
 {% endblock %}
 
 
 
-<h1>网站介绍</h1>
+<h1>这是传递的两个参数：URL和id</h1>
 <p>
-
   {{result}}
 
 </p>
-<p>现在进行网页的测试，路由关系还有些混乱。</p>
+
 <p>这是一个测试页面！！！！</p>
+<p>这是获取当前路径：</p>
+<p>
+  在模板中获取 URL
+</p>
+<p>
+仅路径部分（不含域名和查询参数）：{{ request.path }}
+</p>
+<p>
+  路径加查询参数：{{ request.get_full_path }}
+</p>
+<p>
+  获取 GET 参数字符串（仅参数部分）： {{ request.GET.urlencode }}
+</p>
+<p>
+  如果你需要的是包含域名的绝对 URL:{{ request.build_absolute_uri }}
+</p>
 
 
 

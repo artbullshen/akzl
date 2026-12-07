@@ -82,7 +82,7 @@ urlpatterns = [
     path('topics/<int:topic_id>/', views.topic, name='topic'),
 
     # 特定topic的点赞增加程序。
-    path('topic_likes/<int:topic_id>/', views.topic, name='topic_likes'),
+    # path('topic_likes/<int:topic_id>/', views.topic, name='topic_likes'),
 
 
     
@@ -109,7 +109,8 @@ urlpatterns = [
 
 
     # 点赞功能：给指定topic增加新entry，并且采用两个参数的方法。
-    path('like_topic/', views.like_topic, name='like_topic'),
+    path('like/<str:topic_url>/<int:topic_id>/', views.like, name='like'),
+
     
 
     # 测试：给指定topic增加新entry，并且采用两个参数的方法。

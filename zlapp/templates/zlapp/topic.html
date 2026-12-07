@@ -6,22 +6,22 @@
 {% block cemian1 %}
       <ul class="nav nav-pills flex-column">
         <li class="nav-item">
-          <a class="nav-link active" href="#">水电三局</a>
+          <a class="nav-link active" href="{% url 'zlapp:zhangling1' %}">岭上岁月</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="{% url 'zlapp:zhangling1' %}">张岭记忆</a>
+          <a class="nav-link" href="{% url 'zlapp:sd3j1' %}">水电三局</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="{% url 'zlapp:hope' %}">希望之光</a>
+          <a class="nav-link" href="{% url 'zlapp:respect1' %}">致敬时代</a>
         </li>
          <li class="nav-item">
-          <a class="nav-link" href="#">张岭美食</a>
+          <a class="nav-link" href="{% url 'zlapp:school' %}">滨江学校</a>
         </li> <li class="nav-item">
-          <a class="nav-link" href="{% url 'zlapp:school' %}">学校校志</a>
+          <a class="nav-link" href="{% url 'zlapp:features' %}">三餐四季</a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link disabled" href="#">天南地北</a>
+          <a class="nav-link disabled" href="{% url 'zlapp:index' %}">首页</a>
         </li>
       </ul>
 
@@ -79,17 +79,13 @@
 
   <div class="card">
     <div class="card-header">
-      <h6 class="text-center">
-        <div class="row justify-content-around bg-light ">
-          <a href="{% url 'zlapp:news' %}">①分享{{20}}</a>
-          <a href="{% url 'zlapp:new_entry' topic.id %}">②评论{{ topic.entry_set.all|length }}</a>
-          <a href="{% url 'zlapp:news' %}">③点赞 {{5}}</a>
-          <a href="{% url 'zlapp:new_entry' 1 %}">★收藏 {{3}}</a>
-        </div>
-      </h6>
+      <div class="row justify-content-around bg-light ">
+        <p>点赞 {{topic.likes}}</p>
+        <p>评论 {{topic.entry_set.all|length}}</p>          
+      </div>      
     </div>
-
   </div>
+
   <p> </p>
 
  
@@ -98,39 +94,51 @@
     <div class="card-header">
 
       <h5 class="chinese-text">
-        <p>主题：{{ topic }}
-        <small>{{ topic.date_added }}</small>
-        </p>
-        <h6>现有评论：{{ topic.entry_set.all|length }}条, ID：{{ topic.id }}
-        <br>
-        <a href="{% url 'zlapp:new_entry' topic.id %}">我也要写评论</a>
-        </h6>
+        <p>主题：{{ topic }}</p>
 
+        <small>
+          <div class="row justify-content-end bg-light ">
+            <p>主题创建时间：{{ topic.date_added }}</p>
+            <p>ID：{{ topic.id }}
+          </div>
+        </small>
+        
+        
+        <h6>
+          <div class="row justify-content-around bg-light ">
+            <a href="{% url 'zlapp:index' %}">返回首页</a>
+            <a href="{% url 'zlapp:zhangling1' %}#zl1">返回主题页首</a>
+            <a href="{% url 'zlapp:new_entry'  topic.id   %}">我也要写评论 </a>
+          </div>
+        </h6>
+        
+        
       </h5>
     </div>
 
     <div class="card-body">
-    <p class="chinese-text">
-      <ul>
-      {% for entry in topic.entry_set.all|dictsortreversed:"id" %}
-        <li>
-          <p> {{ entry.name }} {{ entry.ip }} {{ entry.date_added }}</p>
-          <p> {{ entry.text }} </p>
-        </li>
-      {% empty %}
-        <li>该主题内还没有留言！留言请点击进入：</li>
+      <p class="chinese-text">
+        <ul>
+           {% for entry in topic.entry_set.all|dictsortreversed:"id" %}
+             <li>
+               <p> {{ entry.name }} {{ entry.ip }} {{ entry.date_added }}</p>
+               <p> {{ entry.text }} </p>
+             </li>
+           {% empty %}
+              <li>该主题内还没有留言！留言请点击进入： </li>
 
-      {% endfor %}
-      </ul>
+           {% endfor %}
+        </ul>
 
-    </p>
+      </p>
     </div>
 
     <div class="card-footer">
       <h6 class="text-center">
         <div class="row justify-content-around bg-light ">
-          <a href="{% url 'zlapp:new_entry' topic.id %}">我也要写评论 </a>
-          <a href="{% url 'zlapp:topic' topic.id %}">查看全部评论列表</a>
+          <a href="{% url 'zlapp:index' %}">返回首页</a>
+          <a href="{% url 'zlapp:zhangling1' %}#zl1">返回岭上岁月页首</a>
+          <a href="{% url 'zlapp:new_entry'  topic.id   %}">我也要写评论 </a>
         </div>
       </h6>
     </div>
