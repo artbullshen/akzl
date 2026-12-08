@@ -108,7 +108,7 @@ urlpatterns = [
     path('del_new/', views.del_new, name='del_new'),
 
 
-    # 点赞功能：给指定topic增加新entry，并且采用两个参数的方法。
+    # 点赞功能：给指定topic点赞，采用两个参数的方法。
     path('like/<str:topic_url>/<int:topic_id>/', views.like, name='like'),
 
     

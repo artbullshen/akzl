@@ -67,9 +67,9 @@
 
 {% block main1 %}
 
-<div class="container">
+<div id="top" class="container">
 
-  <div id="zl1">
+  <div id="top">
     <h4 class="text-center">本主题全部评论({{ topic.entry_set.all|length }}条)
       <small>
         <a href="{% url 'zlapp:new_topic' %}">①②③</a>
@@ -107,7 +107,7 @@
         <h6>
           <div class="row justify-content-around bg-light ">
             <a href="{% url 'zlapp:index' %}">返回首页</a>
-            <a href="{% url 'zlapp:zhangling1' %}#zl1">返回主题页首</a>
+            <a href="javascript:history.back()">返回上一页</a>
             <a href="{% url 'zlapp:new_entry'  topic.id   %}">我也要写评论 </a>
           </div>
         </h6>
@@ -137,7 +137,8 @@
       <h6 class="text-center">
         <div class="row justify-content-around bg-light ">
           <a href="{% url 'zlapp:index' %}">返回首页</a>
-          <a href="{% url 'zlapp:zhangling1' %}#zl1">返回岭上岁月页首</a>
+          <a href="javascript:history.back()">返回上一页</a>
+          <a href="#top">返回到顶部</a>
           <a href="{% url 'zlapp:new_entry'  topic.id   %}">我也要写评论 </a>
         </div>
       </h6>

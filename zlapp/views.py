@@ -73,7 +73,7 @@ def sd3j2(request):
 
 def sd3j3(request):
     """水电三局3：石泉水电站"""
-    topic = Topic.objects.get(id=8)
+    topic = Topic.objects.get(id=9)
     news = News.objects.order_by('-date_added').all()[:10]
     context = {'news':news, 'topic':topic}
 
@@ -81,7 +81,7 @@ def sd3j3(request):
 
 def sd3j4(request):
     """水电三局4：石门水库"""
-    topic = Topic.objects.get(id=8)
+    topic = Topic.objects.get(id=10)
     news = News.objects.order_by('-date_added').all()[:10]
     context = {'news':news, 'topic':topic}
 
@@ -230,7 +230,7 @@ def respect1(request):
 
 
 def respect2(request):
-    """致敬时代2：三线建设"""
+    """致敬时代2：一五计划"""
     topic = Topic.objects.get(id=12)
     news = News.objects.order_by('-date_added').all()[:10]
     context = {'news':news, 'topic':topic}
@@ -254,7 +254,7 @@ def respect4(request):
 
 
 def respect5(request):
-    """致敬时代5："""
+    """致敬时代5：221工程"""
     topic = Topic.objects.get(id=15)
     news = News.objects.order_by('-date_added').all()[:10]
     context = {'news':news, 'topic':topic}
@@ -264,8 +264,8 @@ def respect5(request):
     return render(request, 'zlapp/respect5.html', context)
 
 def respect6(request):
-    """致敬时代6：主角的拍摄地--西安风雷"""
-    topic = Topic.objects.get(id=3)
+    """致敬时代6：重庆816工程"""
+    topic = Topic.objects.get(id=22)
     news = News.objects.order_by('-date_added').all()[:10]
     context = {'news':news, 'topic':topic}
     return render(request, 'zlapp/respect6.html', context)
@@ -279,7 +279,7 @@ def respect7(request):
 
 def respect8(request):
     """致敬时代8：三线建设"""
-    topic = Topic.objects.get(id=16)
+    topic = Topic.objects.get(id=21)
     news = News.objects.order_by('-date_added').all()[:10]
     context = {'news':news, 'topic':topic}
     return render(request, 'zlapp/respect8.html', context)
@@ -627,7 +627,7 @@ def like(request, topic_url, topic_id):
     print(topic.id)
     print(topic.likes)
     print(topic_url)
-    topic.likes += 1
+    topic.likes -= 1
     topic.save()
     print(topic.likes)
 
