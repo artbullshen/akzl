@@ -144,7 +144,7 @@ def school14(request):
 
 def school21(request):
     """学校专题21：学校大事记"""
-    topic = Topic.objects.get(id=21)
+    topic = Topic.objects.get(id=27)
     news = News.objects.order_by('-date_added').all()[:10]
     context = {'news':news, 'topic':topic}
 
@@ -152,7 +152,7 @@ def school21(request):
 
 def school22(request):
     """学校专题22：学校大事记"""
-    topic = Topic.objects.get(id=22)
+    topic = Topic.objects.get(id=28)
     news = News.objects.order_by('-date_added').all()[:10]
     context = {'news':news, 'topic':topic}
 
@@ -160,7 +160,7 @@ def school22(request):
 
 def school23(request):
     """学校专题23：学校大事记"""
-    topic = Topic.objects.get(id=23)
+    topic = Topic.objects.get(id=29)
     news = News.objects.order_by('-date_added').all()[:10]
     context = {'news':news, 'topic':topic}
 
@@ -168,7 +168,7 @@ def school23(request):
 
 def school24(request):
     """学校专题24：机遇和挑战"""
-    topic = Topic.objects.get(id=24)
+    topic = Topic.objects.get(id=30)
     news = News.objects.order_by('-date_added').all()[:10]
     context = {'news':news, 'topic':topic}
 

@@ -70,9 +70,9 @@
 
 
 {% block main1 %}
-
+<p></p>
 <div class="container">
-  <div id="zl1">
+  <div id="top">
     <h5 class="text-center">滨江学校的历史：改制和生存</h5>
   </div>
   
@@ -266,14 +266,11 @@
  
     </div>
     <div class="card-footer">
-      <h6 class="text-center">
-      
+      <h6 class="text-center">      
         <div class="row justify-content-around bg-light ">
-          <a href="{% url 'zlapp:news' %}">①点赞 {{topic.likes}}</a>
-          <a href="{% url 'zlapp:topic' topic.id %}">②评论{{ topic.entry_set.all|length }}</a>
-          <a href="{% url 'zlapp:news' %}">③分享{{20}}</a>
-      
-        </div>
+          <a href="{% url 'zlapp:like' 'zlapp:school13' topic.id  %}">点赞{{topic.likes}} </a>
+          <a href="{% url 'zlapp:topic'  topic.id %}">评论{{ topic.entry_set.all|length }}</a>
+        </div> 
       
       </h6>
 
@@ -303,8 +300,14 @@
       </h6>
       
       <div class="row justify-content-around bg-light ">
+        <a href="{% url 'zlapp:index'  %}">返回首页</a>
+        <a href="{% url 'zlapp:school'  %}">返回学校专题页 </a>
+        <a href="#top">返回顶部</a>
+      </div>
+      <div class="row justify-content-around bg-light ">
         <a href="{% url 'zlapp:new_entry' topic.id  %}">我也要写评论 </a>
         <a href="{% url 'zlapp:topic' topic.id %}">查看全部评论</a>
+      
       </div>
 
 
@@ -340,13 +343,56 @@
     <div class="card-footer">
       <h6 class="text-center">
         <div class="row justify-content-around bg-light ">
-          <a href="{% url 'zlapp:new_entry' topic.id %}">我也要写评论 </a>
+          <a href="{% url 'zlapp:index'  %}">返回首页</a>
+          <a href="{% url 'zlapp:school'  %}">返回学校专题页 </a>
+          <a href="#top">返回顶部</a>
+        </div>
+        <div class="row justify-content-around bg-light ">
+          <a href="{% url 'zlapp:new_entry' topic.id  %}">我也要写评论 </a>
           <a href="{% url 'zlapp:topic' topic.id %}">查看全部评论</a>
+        
         </div>
       </h6>
     </div>
 
   </div>
+
+  <!-- ==================== 2. 刷新后保持滚动位置 ====================-->
+  <script>     
+    (function() {
+       const PAGE_KEY = 'scrollPosition_' + window.location.pathname;
+       
+       // 防抖函数
+       function debounce(func, wait) {
+           let timeout;
+           return function(...args) {
+               clearTimeout(timeout);
+               timeout = setTimeout(() => func.apply(this, args), wait);
+           };
+       }
+       
+       // 保存滚动位置
+       const saveScrollPosition = debounce(() => {
+           localStorage.setItem(PAGE_KEY, window.scrollY);
+       }, 200);
+       
+       // 页面加载时恢复位置
+       window.addEventListener('load', () => {
+           const savedPosition = localStorage.getItem(PAGE_KEY);
+           if (savedPosition) {
+               window.scrollTo(0, parseInt(savedPosition, 10));
+           }
+       });
+       
+       // 监听滚动事件
+       window.addEventListener('scroll', saveScrollPosition);
+       
+       // 页面卸载时清除（可选，如需清除可取消注释）
+       // window.addEventListener('beforeunload', () => {
+       //     localStorage.removeItem(PAGE_KEY);
+       // });
+      })();
+    </script>
 
 </div>
 
