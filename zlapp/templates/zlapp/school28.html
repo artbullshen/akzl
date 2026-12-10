@@ -1,0 +1,249 @@
+{% extends "zlapp/base1.html" %}
+
+{% load static %}
+
+
+{% block cemian1 %}
+  <h5 class="text-center">学校大事记</h5>
+      <hr class="d-sm-none">
+      <ul class="nav nav-pills flex-column">
+        <li class="nav-item">
+          <a class="nav-link disabled href="#">大事记的编写原则</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="{% url 'zlapp:school21' %}">1978年以前</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="{% url 'zlapp:school22' %}">1978年5月-1981年10月</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'zlapp:school23' %}">1981年10月-1996年9月</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link " href="{% url 'zlapp:school24' %}">1996年9月-2004年8月</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link " href="{% url 'zlapp:school25' %}">2004年8月-2006年12月</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="{% url 'zlapp:school26' %}">2006年12月-2017年8月</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="{% url 'zlapp:school27' %}">2017年8月-2020年8月</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'zlapp:school28' %}">2020年8月以后</a>
+        </li>
+
+        
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'zlapp:school' %}">返回学校专题主页</a>
+        </li>
+
+        
+      </ul>
+
+
+      <hr class="d-sm-none">
+
+      
+
+
+
+{% endblock cemian1 %}
+
+<p></p>
+
+{% block cemian2 %}
+  <div class="card-header">
+      <h5 class="chinese-text">张岭最新动态</h5>
+  </div>
+  <div class="card-body">
+
+
+    {% for new in news %}
+      <li>{{ new.text }}   </li>
+      <p>{{ new.date_added|date:'Y年m月d日' }}</p>
+      <p>{{ new.cont|slice:"22" }}
+              {{ "..."}}
+      </p>
+
+    {% endfor %}
+
+
+      <p> 测试内容</p>
+  </div>
+  <div class="card-footer">
+    <a href="{% url 'zlapp:news' %}">更多消息</a>
+  </div>
+
+
+
+{% endblock cemian2 %}
+
+
+
+{% block main1 %}
+
+<div class="container">
+  <div id="top">
+    <h5 class="text-center">滨江学校大事记（讨论稿）（2023年3月定稿）</h5>
+  </div>
+  <p> </p>
+  
+  <div class="card">
+    <div class="card-header">
+      <h5 class="chinese-text">滨江学校大事记之2020年8月以后。</h5>
+    </div>
+    <div class="card-body">
+      
+      
+      <li>2020年8月23日，汉滨区滨江学校（前身为水电三局子校）正式加入汉滨初中教育集团，
+        学校同时更名为“汉滨初中滨江校区”；马晓宁任执行校长。
+      </li>
+     
+     
+
+      <p class="chinese-text">
+
+      </p>
+    </div>
+    <div class="card-footer">
+      <h6 class="text-center">      
+        <div class="row justify-content-around bg-light ">
+          <a href="{% url 'zlapp:like' 'zlapp:school28' topic.id  %}">点赞{{topic.likes}} </a>
+          <a href="{% url 'zlapp:topic'  topic.id %}">评论{{ topic.entry_set.all|length }}</a>
+        </div> 
+      
+      </h6>
+
+    </div>
+
+  </div>
+
+
+
+
+
+
+
+  <p></p>
+
+
+
+  <div class="card">
+    <div class="card-header">
+      <h6 class="chinese-text">
+        评论主题：{{ topic }}
+      </h6>
+      
+      <h6 class="text-right">评论创建日期：{{ topic.date_added }}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        评论数：{{ topic.entry_set.all|length }}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        ID：{{ topic.id }}
+      </h6>
+      
+      <div class="row justify-content-around bg-light ">
+        <a href="{% url 'zlapp:index'  %}">返回首页</a>
+        <a href="{% url 'zlapp:school'  %}">返回学校专题页 </a>
+        <a href="#top">返回顶部</a>
+      </div>
+      <div class="row justify-content-around bg-light ">
+        <a href="{% url 'zlapp:new_entry' topic.id  %}">我也要写评论 </a>
+        <a href="{% url 'zlapp:topic' topic.id %}">查看全部评论</a>
+      
+      </div>
+
+
+    </div>
+
+    <div class="card-body">
+      <p class="chinese-text">
+      <ul>
+        {% for entry in topic.entry_set.all|dictsortreversed:"id"|slice:":5" %}
+        <li>
+          {% if entry.name == "" %}
+          <p> 匿名用户 IP：{{ entry.ip }} 日期：{{ entry.date_added }}</p>
+          <p>{{ entry.text }} </p>
+      
+          {% else %}
+          <p> 用户名：{{ entry.name }} IP：{{ entry.ip }} 日期：{{ entry.date_added }}</p>
+          <p>{{ entry.text }} </p>
+          {% endif %}
+      
+        </li>
+        {% empty %}
+        <li>该主题内还没有评论！</li>
+      
+        {% endfor %}
+      </ul>
+      
+      </p>
+     
+    
+
+    </div>
+
+    <div class="card-footer">
+      <h6 class="text-center">
+        <div class="row justify-content-around bg-light ">
+          <a href="{% url 'zlapp:index'  %}">返回首页</a>
+          <a href="{% url 'zlapp:school'  %}">返回学校专题页 </a>
+          <a href="#top">返回顶部</a>
+        </div>
+        <div class="row justify-content-around bg-light ">
+          <a href="{% url 'zlapp:new_entry' topic.id  %}">我也要写评论 </a>
+          <a href="{% url 'zlapp:topic' topic.id %}">查看全部评论</a>
+        
+        </div>
+      </h6>
+    </div>
+
+  </div>
+
+
+  <!-- ==================== 2. 刷新后保持滚动位置 ====================-->
+  <script>     
+    (function() {
+       const PAGE_KEY = 'scrollPosition_' + window.location.pathname;
+       
+       // 防抖函数
+       function debounce(func, wait) {
+           let timeout;
+           return function(...args) {
+               clearTimeout(timeout);
+               timeout = setTimeout(() => func.apply(this, args), wait);
+           };
+       }
+       
+       // 保存滚动位置
+       const saveScrollPosition = debounce(() => {
+           localStorage.setItem(PAGE_KEY, window.scrollY);
+       }, 200);
+       
+       // 页面加载时恢复位置
+       window.addEventListener('load', () => {
+           const savedPosition = localStorage.getItem(PAGE_KEY);
+           if (savedPosition) {
+               window.scrollTo(0, parseInt(savedPosition, 10));
+           }
+       });
+       
+       // 监听滚动事件
+       window.addEventListener('scroll', saveScrollPosition);
+       
+       // 页面卸载时清除（可选，如需清除可取消注释）
+       // window.addEventListener('beforeunload', () => {
+       //     localStorage.removeItem(PAGE_KEY);
+       // });
+      })();
+  </script>
+
+</div>
+
+
+
+</p>
+
+{% endblock main1 %}

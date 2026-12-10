@@ -35,6 +35,14 @@ urlpatterns = [
     path('school22/', views.school22, name='school22'),
     path('school23/', views.school23, name='school23'),
     path('school24/', views.school24, name='school24'),
+    path('school25/', views.school25, name='school25'),
+    path('school26/', views.school26, name='school26'),
+    path('school27/', views.school27, name='school27'),
+    path('school28/', views.school28, name='school28'),
+
+
+
+
     path('school31/', views.school31, name='school31'),
     path('school41/', views.school41, name='school41'),
     path('school51/', views.school51, name='school51'),

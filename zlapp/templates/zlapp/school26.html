@@ -1,0 +1,332 @@
+{% extends "zlapp/base1.html" %}
+
+{% load static %}
+
+
+{% block cemian1 %}
+  <h5 class="text-center">学校大事记</h5>
+      <hr class="d-sm-none">
+      <ul class="nav nav-pills flex-column">
+        <li class="nav-item">
+          <a class="nav-link disabled href="#">大事记的编写原则</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="{% url 'zlapp:school21' %}">1978年以前</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="{% url 'zlapp:school22' %}">1978年5月-1981年10月</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'zlapp:school23' %}">1981年10月-1996年9月</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link " href="{% url 'zlapp:school24' %}">1996年9月-2004年8月</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link " href="{% url 'zlapp:school25' %}">2004年8月-2006年12月</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'zlapp:school26' %}">2006年12月-2017年8月</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="{% url 'zlapp:school27' %}">2017年8月-2020年8月</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="{% url 'zlapp:school28' %}">2020年8月以后</a>
+        </li>
+
+        
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'zlapp:school' %}">返回学校专题主页</a>
+        </li>
+
+        
+      </ul>
+
+
+      <hr class="d-sm-none">
+
+      
+
+
+
+{% endblock cemian1 %}
+
+<p></p>
+
+{% block cemian2 %}
+  <div class="card-header">
+      <h5 class="chinese-text">张岭最新动态</h5>
+  </div>
+  <div class="card-body">
+
+
+    {% for new in news %}
+      <li>{{ new.text }}   </li>
+      <p>{{ new.date_added|date:'Y年m月d日' }}</p>
+      <p>{{ new.cont|slice:"22" }}
+              {{ "..."}}
+      </p>
+
+    {% endfor %}
+
+
+      <p> 测试内容</p>
+  </div>
+  <div class="card-footer">
+    <a href="{% url 'zlapp:news' %}">更多消息</a>
+  </div>
+
+
+
+{% endblock cemian2 %}
+
+
+
+{% block main1 %}
+
+<div class="container">
+  <div id="top">
+    <h5 class="text-center">滨江学校大事记（讨论稿）（2023年3月定稿）</h5>
+  </div>
+  <p> </p>
+  
+  <div class="card">
+    <div class="card-header">
+      <h5 class="chinese-text">滨江学校大事记之2006年12月-2017年8月。</h5>
+    </div>
+    <div class="card-body">
+      <li>2007年3月，陈永华老师当选汉滨区第十三届政协委员。</li>
+      <li>2007年4月，《中学化学教学参考》杂志社全国征稿活动，王丽老师获一等奖。</li>
+      <li>2007年6月，陕西省第七届中小学生电脑制作活动，滨江学校初高中10名学生获一二三等奖，
+        学校获优秀组织奖。
+      </li>
+      <li>2007年6月，李维刚老师获陕西省教育厅基础教育优秀教学成果三等奖。</li>
+      <li>2007年7月，陕西省中学数学论文评比，吴惠平、陈永华老师获一等奖。</li>
+      <li>2007年7月，陈永华老师的课件《点、线、面、体》在陕西省中学数学课件评比中被评为三等奖</li>
+      <li>2007年8月，安康市基础教育教学成果展，陈素芝老师获一等奖、李爱峡老师获三等奖。</li>
+      <li>2007年9月，安康市中学教师论文评选，张晓芳、王晖老师获二等奖，陈燕频老师获三等奖。</li>
+      <li>2007年9月，丁家琛同学参加中考，以总分624，理化120（满分）的成绩，被重点中学录取。</li>
+      <li>2007年9月22日，更名后的滨江学校首届教代会第一次会议召开。大会通过了
+        《认清形势  转变观念 适应变化  抓住机遇 尽快发展 ----滨江学校2007--2010发展规划》、
+        《滨江学校文化建设规划》。
+      </li>
+      <li>2007年11月---2008年7月，由学校政教处牵头组织25名班主任、团队干部参加了团中央、全国少工委、
+        中国心理协会组织的《心理健康辅导员职业培训》的课程学习，这是学校第一次有组织有规模的对教师进行心理健康知识、
+        技能的专题培训。
+      </li>
+      <li>2007年10 月，学校团委组织开展校徽、校歌征集活动，程铁群老师设计的校徽、徐德胜作词，
+        张兰喜作曲的《滨江之歌》被采用。
+      </li>
+      <li>2007年11月，滨江学校教育教学内部刊物《岭上风景》创刊。</li>
+      <li>2008年1月，安康市第六届多媒体大赛（2007），邹超、路晶、张琍老师获一等奖，王晖、李炳蔚、梁丹、
+        云萍老师获三等奖。
+      </li>
+      <li>2008年5月16日，学校举行“众志成城，共渡难关——抗震救灾募捐活动”。全校师生为512汶川大地震受灾地区募捐40269元。
+        同年9月8日，中共中央组织部给李红老师颁发特殊党费收据，以此奖励她为汶川大地震一次性捐款一个月工资1492元的爱心行动。
+      </li>
+      <li>2008年  月，滨江学校小学部参加“中国教育编辑部”等五部门联合组织的“迎奥运全国小学生金牌作文大赛”
+        的“公益竞赛”活动中，共报送参赛作品319篇，196篇作品获奖。滨江学校被授予“全国小学作文教育示范学校”称号，
+        副校长戴安平被授予“全国素质教育模范校长”称号，19名教师获作文辅导奖及优秀论文奖。
+      </li>
+      <li>2008年9月，安康市教育教学论文评比，刘长平老师获一等奖。</li>
+      <li>2008年11月，沈力齐老师的《点火爆炸演示器》荣获2008年度全省基础教育优秀教育成果，自制教具类三等奖。</li>
+      <li>2008年11月，王瑛老师获得全国第十七届中学生生物联赛“陕西省优秀辅导教师”。</li>
+      <li>2008年11月，周洪文老师获得第二十二届全国高中化学竞赛“陕西省优秀指导教师”。</li>
+      <li>2008年12月，姚玉增老师获得第二十五届全国高中物理竞赛“陕西省优秀指导教师”。</li>
+      <li>2009年4月，《做最好的老师》读书论文评比，李家菊老师获安康市二等奖，文静、王丽老师获安康市三等奖。</li>
+      <li>2009年6月5日，安康市市长方玮峰、副市长吴德珠带领市教育局、建设局、财政局、国土局、
+        发改委和汉滨区政府的主要负责同志，到学校就教育资源优化配置问题进行调研。
+      </li>
+      <li>2009年9月，安康市优秀论文评比，张琍老师获一等奖。</li>
+      <li>2009年11月，安康市高中数学说课评比，王骋老师获一等奖。</li>
+      <li>2009年12月，陕西省基础教育优秀教学成果评比，李维刚老师获陕西省三等奖、安康市一等奖。</li>
+      <li>2010年6月，安康市高中理化生实验教学、技能大赛，金平老师获一等奖，闵云锋、许世红老师获二等奖。</li>
+      <li>2010年9月，安康市2010年教育科研论文评比，毛玉霞老师获一等奖。</li>
+      <li>2011年1月，学校第一个区级课题《中学生信息素养现状调研》结题，获“良好”；课题负责人周洪文，
+        李欣、邹超、孙玉群、路晶、赵建军为课题组成员。
+      </li>
+      <li>2011年3月6日，安康市副市长邹顺生、汉滨区区长王孝成到滨江学校检查开学工作。王区长要求学校对校园进行整体规划。</li>
+      <li>2011年4月，安康市第二届中学化学老师素质展示活动，闵云锋、王丽获二等奖。</li>
+      <li>2012年9月，郭斌老师率学校教工毽球队应邀参加安康市运动会开幕式展演。</li>
+      <li>2013年7月，学校第一个市级小课题《规范使用化学用语提高化学教学的效率研究》结题，获“优秀”；
+        课题主持人王丽，成员有闵云峰、陈永华。
+      </li>
+      <li>2013年9月，王丽老师被聘为安康市教育科研“十二五”规划2013——2014年度小课题过程管理指导专家。</li>
+      <li>2013年12月，汉滨区教育局命名滨江学校为“初中教育质量先进学校”。</li>
+      <li>2013年12月，滨江学校第一本校本教材《滨江记忆》成书。</li>
+      <li>2014年11月，滨江学校举办第一届“青年论坛”，陈小红和李爱峡二位老师作主旨发言。 </li>
+      <li>2014年度，“滨江学校”网站被评为陕西省中小学优秀网站。</li>
+      <li>2014年12月30日，滨江学校第一届“迎新经典诵读”活动隆重举行。</li>
+      <li>2015年6月3日，安康市副市长杜寿平到滨江学校调研。</li>
+      <li>2015年9月20日，滨江学校运动场开工建设，2016年10月18日竣工。</li>
+      <li>2015年，陈小红同志被评为安康市教育系统巾帼建功标兵。</li>
+      <li>2015年11月3日，安康市副市长孙矿玲到滨江学校调研江北教育资源整合工作。</li>
+      <li>2015年11月，安康市首届中小学微课大赛活动，王丽、王晖获一等奖，闵云锋获二等奖，柯妍妍获三等奖。</li>
+      <li>2015年12月，学校承担的陕西省基础教育“十二五”教育技术研究规划课题
+        《信息技术在初一年级公共安全教育课课堂教学中的应用研究》顺利结题，获得优秀等级。
+        该课题于2011年12月获得立项，课题立项号为：12511237。课题组成员有:徐德胜、陈发祥、李京文、
+        王 丽、邹 超、王 晖、陈永华、赵建军、吴玉兵。课题学术负责人：陈发祥，行政负责人：徐德胜。
+        这是学校参与的第一个省级课题，学校被省电化教育馆评为课题研究先进集体，王丽老师获得先进个人。
+      </li>
+      <li>2016年5月，在陕西省首届中小学微课大赛中王丽、赵建军、金志华老师获得二等奖，王晖老师获得三等奖。</li>
+      <li>2016年5月，冀爱萍老师散文集《岁月静好》由未来出版社正式出版发行。这是学校第一部正式出版的个人著作。</li>
+      <li>2016年，滨江学校被评为市级文明校园。</li>
+      <li>2016年10月，学校党总支换届选举，选举产生了新一届党总支，成员： 徐德胜、陈小红、郭斌、王丽、
+        闵云锋、沈芳、文静。徐德胜任总支书记、陈小红任总支副书记。
+      </li>
+      <li>2016年9月20日，郭斌副校长主持的学校基本建设规划通过安康市规划评审。</li>
+      <li>2016年11月10日—11日，汉滨区初、高中骨干教师赛教评优与交流研讨活动在滨江学校举行。</li>
+      <li>2016年12月，汉滨区首批中小学幼儿园学科带头人评选，王丽老师被评选为高中化学学科带头人、
+        王晖老师被评选为初中英语学科带头人、张琍老师被评选为小学数学学科带头人。
+      </li>
+      <li>2017年2月10日，安康市市长徐启方到学校检查指导学校整体规划工作。</li>
+      <li>2017年，滨江学校被评为安康市禁毒先进单位。</li>
+      <li>2017年6月9日，安康市政协副主席马孝芳到学校检查指导。</li>
+      <li>2017年7月，学校被新教育研究院授予“新教育实验学校”牌匾。</li>
+      <li>2017年7月，学校初中综合楼开工建设；2018年6月15日，竣工验收；9月1日投入使用。</li>
+      
+
+      <p class="chinese-text">
+
+      </p>
+    </div>
+    <div class="card-footer">
+      <h6 class="text-center">      
+        <div class="row justify-content-around bg-light ">
+          <a href="{% url 'zlapp:like' 'zlapp:school26' topic.id  %}">点赞{{topic.likes}} </a>
+          <a href="{% url 'zlapp:topic'  topic.id %}">评论{{ topic.entry_set.all|length }}</a>
+        </div> 
+      
+      </h6>
+
+    </div>
+
+  </div>
+
+
+
+
+
+
+
+  <p></p>
+
+
+
+  <div class="card">
+    <div class="card-header">
+      <h6 class="chinese-text">
+        评论主题：{{ topic }}
+      </h6>
+      
+      <h6 class="text-right">评论创建日期：{{ topic.date_added }}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        评论数：{{ topic.entry_set.all|length }}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        ID：{{ topic.id }}
+      </h6>
+      
+      <div class="row justify-content-around bg-light ">
+        <a href="{% url 'zlapp:index'  %}">返回首页</a>
+        <a href="{% url 'zlapp:school'  %}">返回学校专题页 </a>
+        <a href="#top">返回顶部</a>
+      </div>
+      <div class="row justify-content-around bg-light ">
+        <a href="{% url 'zlapp:new_entry' topic.id  %}">我也要写评论 </a>
+        <a href="{% url 'zlapp:topic' topic.id %}">查看全部评论</a>
+      
+      </div>
+
+
+    </div>
+
+    <div class="card-body">
+      <p class="chinese-text">
+      <ul>
+        {% for entry in topic.entry_set.all|dictsortreversed:"id"|slice:":5" %}
+        <li>
+          {% if entry.name == "" %}
+          <p> 匿名用户 IP：{{ entry.ip }} 日期：{{ entry.date_added }}</p>
+          <p>{{ entry.text }} </p>
+      
+          {% else %}
+          <p> 用户名：{{ entry.name }} IP：{{ entry.ip }} 日期：{{ entry.date_added }}</p>
+          <p>{{ entry.text }} </p>
+          {% endif %}
+      
+        </li>
+        {% empty %}
+        <li>该主题内还没有评论！</li>
+      
+        {% endfor %}
+      </ul>
+      
+      </p>
+     
+    
+
+    </div>
+
+    <div class="card-footer">
+      <h6 class="text-center">
+        <div class="row justify-content-around bg-light ">
+          <a href="{% url 'zlapp:index'  %}">返回首页</a>
+          <a href="{% url 'zlapp:school'  %}">返回学校专题页 </a>
+          <a href="#top">返回顶部</a>
+        </div>
+        <div class="row justify-content-around bg-light ">
+          <a href="{% url 'zlapp:new_entry' topic.id  %}">我也要写评论 </a>
+          <a href="{% url 'zlapp:topic' topic.id %}">查看全部评论</a>
+        
+        </div>
+      </h6>
+    </div>
+
+  </div>
+
+
+  <!-- ==================== 2. 刷新后保持滚动位置 ====================-->
+  <script>     
+    (function() {
+       const PAGE_KEY = 'scrollPosition_' + window.location.pathname;
+       
+       // 防抖函数
+       function debounce(func, wait) {
+           let timeout;
+           return function(...args) {
+               clearTimeout(timeout);
+               timeout = setTimeout(() => func.apply(this, args), wait);
+           };
+       }
+       
+       // 保存滚动位置
+       const saveScrollPosition = debounce(() => {
+           localStorage.setItem(PAGE_KEY, window.scrollY);
+       }, 200);
+       
+       // 页面加载时恢复位置
+       window.addEventListener('load', () => {
+           const savedPosition = localStorage.getItem(PAGE_KEY);
+           if (savedPosition) {
+               window.scrollTo(0, parseInt(savedPosition, 10));
+           }
+       });
+       
+       // 监听滚动事件
+       window.addEventListener('scroll', saveScrollPosition);
+       
+       // 页面卸载时清除（可选，如需清除可取消注释）
+       // window.addEventListener('beforeunload', () => {
+       //     localStorage.removeItem(PAGE_KEY);
+       // });
+      })();
+  </script>
+
+</div>
+
+
+
+</p>
+
+{% endblock main1 %}

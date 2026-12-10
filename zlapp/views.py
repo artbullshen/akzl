@@ -143,7 +143,7 @@ def school14(request):
     return render(request, 'zlapp/school14.html', context)
 
 def school21(request):
-    """学校专题21：学校大事记"""
+    """学校专题21：学校大事记1"""
     topic = Topic.objects.get(id=27)
     news = News.objects.order_by('-date_added').all()[:10]
     context = {'news':news, 'topic':topic}
@@ -151,7 +151,7 @@ def school21(request):
     return render(request, 'zlapp/school21.html', context)
 
 def school22(request):
-    """学校专题22：学校大事记"""
+    """学校专题22：学校大事记2"""
     topic = Topic.objects.get(id=28)
     news = News.objects.order_by('-date_added').all()[:10]
     context = {'news':news, 'topic':topic}
@@ -159,7 +159,7 @@ def school22(request):
     return render(request, 'zlapp/school22.html', context)
 
 def school23(request):
-    """学校专题23：学校大事记"""
+    """学校专题23：学校大事记3"""
     topic = Topic.objects.get(id=29)
     news = News.objects.order_by('-date_added').all()[:10]
     context = {'news':news, 'topic':topic}
@@ -167,12 +167,48 @@ def school23(request):
     return render(request, 'zlapp/school23.html', context)
 
 def school24(request):
-    """学校专题24：机遇和挑战"""
+    """学校专题24：学校大事记之4"""
     topic = Topic.objects.get(id=30)
     news = News.objects.order_by('-date_added').all()[:10]
     context = {'news':news, 'topic':topic}
 
     return render(request, 'zlapp/school24.html', context)
+
+def school25(request):
+    """学校专题25：学校大事记之5"""
+    topic = Topic.objects.get(id=31)
+    news = News.objects.order_by('-date_added').all()[:10]
+    context = {'news':news, 'topic':topic}
+
+    return render(request, 'zlapp/school25.html', context)
+
+def school26(request):
+    """学校专题26：学校大事记之6"""
+    topic = Topic.objects.get(id=32)
+    news = News.objects.order_by('-date_added').all()[:10]
+    context = {'news':news, 'topic':topic}
+
+    return render(request, 'zlapp/school26.html', context)
+
+def school27(request):
+    """学校专题27：学校大事记之7"""
+    topic = Topic.objects.get(id=33)
+    news = News.objects.order_by('-date_added').all()[:10]
+    context = {'news':news, 'topic':topic}
+
+    return render(request, 'zlapp/school27.html', context)
+
+def school28(request):
+    """学校专题28：学校大事记之8"""
+    topic = Topic.objects.get(id=34)
+    news = News.objects.order_by('-date_added').all()[:10]
+    context = {'news':news, 'topic':topic}
+
+    return render(request, 'zlapp/school28.html', context)
+
+
+
+
 
 def school31(request):
     """学校专题31：滨江学校影响力教师"""
