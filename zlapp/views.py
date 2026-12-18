@@ -229,14 +229,14 @@ def school41(request):
 def school51(request):
     """学校专题51：滨江学校历史图集"""
     topic = Topic.objects.get(id=3)
-    news = News.objects.order_by('-date_added').all()[:10]
+    news = News.objects.order_by('-date_added').all()
     context = {'news':news, 'topic':topic}
 
     return render(request, 'zlapp/school51.html', context)
 
 def school61(request):
     """学校专题61：水电三局教育处"""
-    topic = Topic.objects.get(id=3)
+    topic = Topic.objects.get(id=79)
     news = News.objects.order_by('-date_added').all()[:10]
     context = {'news':news, 'topic':topic}
 
@@ -244,7 +244,7 @@ def school61(request):
 
 def school62(request):
     """学校专题62：滨江学校（原三局子校）高中部"""
-    topic = Topic.objects.get(id=3)
+    topic = Topic.objects.get(id=80)
     news = News.objects.order_by('-date_added').all()[:10]
     context = {'news':news, 'topic':topic}
 
@@ -330,39 +330,44 @@ def other(request):
 
     return render(request, 'zlapp/other.html', context)
 
+
 def features(request):
-    """三餐四季"""
+    """三餐四季栏目一：安康，安宁康泰！"""
+    topic = Topic.objects.get(id=81)
     news = News.objects.order_by('-date_added').all()[:10]
-    context = {'news':news}
+    context = {'news':news, 'topic':topic}
 
     return render(request, 'zlapp/features.html', context)
 
 def features11(request):
-    """三餐四季栏目一：安康"""
-    topic = Topic.objects.get(id=3)
+    """三餐四季栏目二：张岭美食"""
+    topic = Topic.objects.get(id=82)
     news = News.objects.order_by('-date_added').all()[:10]
     context = {'news':news,  'topic':topic}
 
     return render(request, 'zlapp/features11.html', context)
 
 def features12(request):
-    """三餐四季栏目二：张岭美食"""
+    """三餐四季栏目三：安康美食"""
+    topic = Topic.objects.get(id=83)
     news = News.objects.order_by('-date_added').all()[:10]
-    context = {'news':news}
+    context = {'news':news, 'topic':topic}
 
     return render(request, 'zlapp/features12.html', context)
 
 def features13(request):
-    """三餐四季"""
+    """三餐四季栏目四：安康特产"""
+    topic = Topic.objects.get(id=84)
     news = News.objects.order_by('-date_added').all()[:10]
-    context = {'news':news}
+    context = {'news':news, 'topic':topic}
 
     return render(request, 'zlapp/features13.html', context)
 
 def features14(request):
-    """三餐四季"""
+    """三餐四季栏目五：安康旅游"""
+    topic = Topic.objects.get(id=85)
     news = News.objects.order_by('-date_added').all()[:10]
-    context = {'news':news}
+    context = {'news':news, 'topic':topic}
 
     return render(request, 'zlapp/features14.html', context)
 

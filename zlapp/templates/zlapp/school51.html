@@ -20,10 +20,13 @@
           <a class="nav-link" href="{% url 'zlapp:school41' %}">滨江学校励志校友</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link " href="{% url 'zlapp:school51' %}">滨江学校历史图集</a>
+          <a class="nav-link active" href="{% url 'zlapp:school51' %}">滨江学校历史图集</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link " href="#shuoming">水电三局教育处</a>
+          <a class="nav-link " href="{% url 'zlapp:school61' %}">水电三局中小学教育处</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="{% url 'zlapp:school62' %}">滨江学校高中简介</a>
         </li>
         <li class="nav-item">
           <a class="nav-link " href="{% url 'zlapp:index' %}">返回首页</a>
@@ -47,8 +50,15 @@
       <h5 class="chinese-text">张岭最新动态</h5>
   </div>
   <div class="card-body">
+    {% for new in news %}
+      <li>{{ new.text }}   </li>
+      <p>{{ new.date_added|date:'Y年m月d日' }}</p>
+      <p>{{ new.cont|slice:"22" }}
+              {{ "..."}}
+      </p>
 
-      <p> 测试内容</p>
+    {% endfor %}
+    <p> 测试内容</p>
   </div>
   <div class="card-footer">
     <a href="{% url 'zlapp:news' %}">更多消息</a>
@@ -61,17 +71,17 @@
 {% block main1 %}
   <div id="top" class="card">
     <div class="card-header">
-      <h5 class="text-center">滨江学校历史图集</h5>      
+      <h5 class="text-center">滨江学校（原三局子校）历史图集</h5>      
     </div>
 
     <div class="card-body">
       <p class="chinese-text">
-        滨江学校（原三局子校）历史图集，是根据滨江学校自办学以来留存的历史照片，
+        第一部分滨江学校（原三局子校）历史图片展播，是根据滨江学校（原三局子校）自办学以来留存的历史照片，
         精选了一些有代表性的作品，采用滚动播出的方式，展示给大家。
       </p>
       <p class="chinese-text">
-        第二部分的照片，则是选自滨江学校2013年12月因校园文化建设要求而成的第一本校本教材
-        《滨江记忆》一书的第二节滨江学校历史图集，标题也保持和原书一致（略有修改）。
+        第二部分的照片，则是选自《滨江记忆》一书的第二节滨江学校历史图集，标题也保持和原书一致（略有修改）。
+        《滨江记忆》一书，是滨江学校2013年12月因校园文化建设要求而编写的学校第一本校本教材。
       </p>
       <p class="chinese-text">
         特此说明。
@@ -324,9 +334,10 @@
             <a href="{% url 'zlapp:school'  %}">返回学校专题页 </a>
             <a href="#top">返回顶部</a>
           </div>
+          <p></p>
           <div class="row justify-content-around bg-light ">
-            <a href="{% url 'zlapp:new_entry' topic.id  %}">我也要写评论 </a>
-            <a href="{% url 'zlapp:topic' topic.id %}">查看全部评论</a>
+            <a href="{% url 'zlapp:new_entry' 74  %}">我要写评论 </a>
+            <a href="{% url 'zlapp:topic' 74 %}">查看全部评论</a>
           
           </div>
         </div>    
@@ -339,61 +350,50 @@
     <div class="card-header"> 
       <h5 class="text-center">一、黑白照片</h5>
     </div>
-
-
     <div class="card-body">
       <p class="text-center">
         <img src="{% static 'images/zlapp/4school/lstj/lstj1.webp' %}" class="img-fluid" style="margin-right:15px; width:450px;"  alt="lstj1">
         <img src="{% static 'images/zlapp/4school/lstj/lstj2.webp' %}" class="img-fluid" style="margin-right:15px; width:450px;"  alt="lstj2">
-        <img src="{% static 'images/zlapp/4school/lstj/lstj3.webp' %}" class="img-fluid" style=" margin-right:15px; width:450px;"  alt="lstj3">
-        <img src="{% static 'images/zlapp/4school/lstj/lstj4.webp' %}" class="img-fluid" style="float:left; margin-right:15px; width:450px;"  alt="lstj4">
-        <img src="{% static 'images/zlapp/4school/lstj/lstj5.webp' %}" class="img-fluid" style="float:left; margin-right:15px; width:450px;"  alt="lstj5">
-      
-      </p>
-           
+        <img src="{% static 'images/zlapp/4school/lstj/lstj3.webp' %}" class="img-fluid" style="margin-right:15px; width:450px;"  alt="lstj3">
+        <img src="{% static 'images/zlapp/4school/lstj/lstj4.webp' %}" class="img-fluid" style="margin-right:15px; width:450px;"  alt="lstj4">
+        <img src="{% static 'images/zlapp/4school/lstj/lstj5.webp' %}" class="img-fluid" style="margin-right:15px; width:450px;"  alt="lstj5">
+      </p>           
     </div>
-
     <div class="card-footer">
       <div class="row justify-content-around bg-light ">
         <a href="{% url 'zlapp:index'  %}">返回首页</a>
         <a href="{% url 'zlapp:school'  %}">返回学校专题页 </a>
         <a href="#top">返回顶部</a>
       </div>
+      <p></p>
       <div class="row justify-content-around bg-light ">
-        <a href="{% url 'zlapp:new_entry' topic.id  %}">我也要写评论 </a>
-        <a href="{% url 'zlapp:topic' topic.id %}">查看全部评论</a>
-      
+        <a href="{% url 'zlapp:new_entry' 75  %}">我要写评论 </a>
+        <a href="{% url 'zlapp:topic' 75 %}">查看全部评论</a>
       </div>
-    </div>    
-
+    </div>  
   </div>
   <p></p>
-
   <div class="card">
     <div class="card-header"> 
       <h5 class="text-center">二、彩色年华</h5>
     </div>
-
-
     <div class="card-body">
-      <div class="text-center">
-      <img src="{% static 'images/zlapp/4school/lstj/lstj6.webp' %}" class="img-fluid" style="float:left; margin-right:15px; width:450px;"  alt="lstj1">
-      </div>
-      <img src="{% static 'images/zlapp/4school/lstj/lstj7.webp' %}" class="img-fluid" style="float:left; margin-right:15px; width:450px;"  alt="lstj2">
-      <img src="{% static 'images/zlapp/4school/lstj/lstj8.webp' %}" class="img-fluid" style="float:left; margin-right:15px; width:450px;"  alt="lstj3">
-      <p class="text-center"></p>
-           
+      <p class="text-center">
+        <img src="{% static 'images/zlapp/4school/lstj/lstj6.webp' %}" class="img-fluid" style=" margin-right:15px; width:450px;"  alt="lstj6">
+        <img src="{% static 'images/zlapp/4school/lstj/lstj7.webp' %}" class="img-fluid" style=" margin-right:15px; width:450px;"  alt="lstj7">
+        <img src="{% static 'images/zlapp/4school/lstj/lstj8.webp' %}" class="img-fluid" style=" margin-right:15px; width:450px;"  alt="lstj8">
+      </p>           
     </div>
-
     <div class="card-footer">
       <div class="row justify-content-around bg-light ">
         <a href="{% url 'zlapp:index'  %}">返回首页</a>
         <a href="{% url 'zlapp:school'  %}">返回学校专题页 </a>
         <a href="#top">返回顶部</a>
       </div>
+      <p></p>
       <div class="row justify-content-around bg-light ">
-        <a href="{% url 'zlapp:new_entry' topic.id  %}">我也要写评论 </a>
-        <a href="{% url 'zlapp:topic' topic.id %}">查看全部评论</a>
+        <a href="{% url 'zlapp:new_entry' 76  %}">我要写评论 </a>
+        <a href="{% url 'zlapp:topic' 76 %}">查看全部评论</a>
       
       </div>
     </div>    
@@ -407,12 +407,11 @@
 
 
     <div class="card-body">
-      <div class="text-center">
-      <img src="{% static 'images/zlapp/4school/lstj/lstj10.webp' %}" class="img-fluid" style="float:left; margin-right:15px; width:450px;"  alt="lstj1">
-      </div>
-      <img src="{% static 'images/zlapp/4school/lstj/lstj12.webp' %}" class="img-fluid" style="float:left; margin-right:15px; width:450px;"  alt="lstj2">
-      <img src="{% static 'images/zlapp/4school/lstj/lstj13.webp' %}" class="img-fluid" style="float:left; margin-right:15px; width:450px;"  alt="lstj3">
-      <p class="text-center"></p>
+      <p class="text-center">
+        <img src="{% static 'images/zlapp/4school/lstj/lstj10.webp' %}" class="img-fluid" style=" margin-right:15px; width:450px;"  alt="lstj10">
+        <img src="{% static 'images/zlapp/4school/lstj/lstj12.webp' %}" class="img-fluid" style=" margin-right:15px; width:450px;"  alt="lstj12">
+        <img src="{% static 'images/zlapp/4school/lstj/lstj13.webp' %}" class="img-fluid" style=" margin-right:15px; width:450px;"  alt="lstj13">
+      </p>
            
     </div>
 
@@ -423,8 +422,8 @@
         <a href="#top">返回顶部</a>
       </div>
       <div class="row justify-content-around bg-light ">
-        <a href="{% url 'zlapp:new_entry' topic.id  %}">我也要写评论 </a>
-        <a href="{% url 'zlapp:topic' topic.id %}">查看全部评论</a>
+        <a href="{% url 'zlapp:new_entry' 77  %}">我要写评论 </a>
+        <a href="{% url 'zlapp:topic' 77 %}">查看全部评论</a>
       
       </div>
     </div>    
@@ -438,12 +437,11 @@
 
 
     <div class="card-body">
-      <div class="text-center">
-      <img src="{% static 'images/zlapp/4school/lstj/lstj17.webp' %}" class="img-fluid" style="float:left; margin-right:15px; width:450px;"  alt="lstj1">
-      </div>
-      <img src="{% static 'images/zlapp/4school/lstj/lstj18.webp' %}" class="img-fluid" style="float:left; margin-right:15px; width:450px;"  alt="lstj2">
-      <img src="{% static 'images/zlapp/4school/lstj/lstj19.webp' %}" class="img-fluid" style="float:left; margin-right:15px; width:450px;"  alt="lstj3">
-      <p class="text-center"></p>
+      <p class="text-center">
+        <img src="{% static 'images/zlapp/4school/lstj/lstj17.webp' %}" class="img-fluid" style=" margin-right:15px; width:450px;"  alt="lstj17">
+        <img src="{% static 'images/zlapp/4school/lstj/lstj18.webp' %}" class="img-fluid" style=" margin-right:15px; width:450px;"  alt="lstj18">
+        <img src="{% static 'images/zlapp/4school/lstj/lstj19.webp' %}" class="img-fluid" style=" margin-right:15px; width:450px;"  alt="lstj19">
+      </p>
            
     </div>
 
@@ -453,9 +451,10 @@
         <a href="{% url 'zlapp:school'  %}">返回学校专题页 </a>
         <a href="#top">返回顶部</a>
       </div>
+      <small></small>
       <div class="row justify-content-around bg-light ">
-        <a href="{% url 'zlapp:new_entry' topic.id  %}">我也要写评论 </a>
-        <a href="{% url 'zlapp:topic' topic.id %}">查看全部评论</a>
+        <a href="{% url 'zlapp:new_entry' 78  %}">我要写评论 </a>
+        <a href="{% url 'zlapp:topic' 78 %}">查看全部评论</a>
       
       </div>
     </div>    

@@ -45,8 +45,6 @@
       <h5 class="chinese-text">张岭最新动态</h5>
   </div>
   <div class="card-body">
-
-
     {% for new in news %}
       <li>{{ new.text }}   </li>
       <p>{{ new.date_added|date:'Y年m月d日' }}</p>
@@ -55,9 +53,7 @@
       </p>
 
     {% endfor %}
-
-
-      <p> 测试内容</p>
+    <p> 测试内容</p>
   </div>
   <div class="card-footer">
     <a href="{% url 'zlapp:news' %}">更多消息</a>
@@ -120,12 +116,7 @@
       <p class="chinese-text">
         学校现在的名称是“汉滨初中滨江校区”。
       
-      </p>
-
-      
-
-      
-      
+      </p>     
       
       
       <p class="chinese-text">

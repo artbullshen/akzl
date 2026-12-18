@@ -227,8 +227,7 @@
         <div class="row justify-content-around bg-light ">
           <a href="{% url 'zlapp:like' 'zlapp:respect1' topic.id  %}">点赞{{topic.likes}} </a>
           <a href="{% url 'zlapp:topic'  topic.id %}">评论{{ topic.entry_set.all|length }}</a>
-        </div> 
-      
+        </div>       
       </h6>
 
     </div>
