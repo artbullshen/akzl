@@ -320,6 +320,14 @@ def respect8(request):
     context = {'news':news, 'topic':topic}
     return render(request, 'zlapp/respect8.html', context)
 
+def respect9(request):
+    """致敬时代9：安康的三线建设"""
+    topic = Topic.objects.get(id=86)
+    news = News.objects.order_by('-date_added').all()[:10]
+    context = {'news':news, 'topic':topic}
+    return render(request, 'zlapp/respect9.html', context)
+
+
 
 
 def other(request):
@@ -664,15 +672,15 @@ def del_new(request):
 def like(request, topic_url, topic_id):
     """点赞接口（不记录用户，只计数）"""
     topic = Topic.objects.get(id=topic_id)
-    print(topic)
-    print(topic.id)
-    print(topic.likes)
-    print(topic_url)
-    topic.likes -= 1
+    # print(topic)
+    # print(topic.id)
+    # print(topic.likes)
+    # print(topic_url)
+    topic.likes += 1
     topic.save()
-    print(topic.likes)
+    # print(topic.likes)
 
-    print("测试断点")
+    # print("测试断点")
 
     return redirect(topic_url)
           

@@ -60,6 +60,8 @@ urlpatterns = [
     path('respect6/', views.respect6, name='respect6'),
     path('respect7/', views.respect7, name='respect7'),
     path('respect8/', views.respect8, name='respect8'),
+    path('respect9/', views.respect9, name='respect9'),
+
     
 
     # 其它专题部分
