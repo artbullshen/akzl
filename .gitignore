@@ -1,0 +1,14 @@
+media/
+__pycache__/
+*.pyc
+db.sqlite3
+.zlvenv/
+
+# Exclude video files
+staticfiles/videos/
+
+# Exclude virtual environment
+venv/
+
+# Exclude log files
+*.log

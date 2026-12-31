@@ -55,7 +55,7 @@ if 'PYTHONANYWHERE_DOMAIN' in os.environ:
 
 # ===================== 本地开发环境=====================
 else:
-    ALLOWED_HOSTS = []
+    ALLOWED_HOSTS = ['47.111.120.6', '172.31.252.204', 'localhost', '127.0.0.1', 'akzl.cn', 'www.akzl.cn']
     DEBUG = True
     # 本地数据库配置（比如 MySQL，保持你原来的就行）
 
@@ -173,6 +173,7 @@ USE_TZ = False
 
 
 STATIC_URL = '/static/'
+STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, "statics"),
 ]
@@ -186,4 +187,16 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # 其它设置
 AUTH_USER_MODEL = 'users.User'
 LOGIN_URL = 'users:login'
+
+
+# HTTPS proxy settings for Nginx reverse proxy
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+USE_X_FORWARDED_HOST = True
+SESSION_COOKIE_SECURE = False
+CSRF_COOKIE_SECURE = False
+SECURE_SSL_REDIRECT = False
+
+# Upload size limit for large files
+DATA_UPLOAD_MAX_MEMORY_SIZE = 2621440 # 2.5 MB
+FILE_UPLOAD_MAX_MEMORY_SIZE = 2621440 # 2.5 MB
 
