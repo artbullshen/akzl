@@ -1,10 +1,8 @@
 """zhangling URL Configuration
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/3.2/topics/http/urls/
+The `urlpatterns` list routes URLs to views. For more information please see:    https://docs.djangoproject.com/en/3.2/topics/http/urls/
 Examples:
 Function views
-    1. Add an import:  from my_app import views
+ 1. Add an import:  from my_app import views
     2. Add a URL to urlpatterns:  path('', views.home, name='home')
 Class-based views
     1. Add an import:  from other_app.views import Home
@@ -15,11 +13,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
 
-urlpatterns = [
-    path('admin/', admin.site.urls),
+urlpatterns = [ path('admin/', admin.site.urls),
     path('users/', include('users.urls')),
     path('', include('zlapp.urls')),
-    # path('xuexiaoapp/', include('xuexiaoapp.urls')),
-
 ]
+
+# 在开发环境中提供媒体文件访问支持
+if settings.DEBUG:
+ urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
