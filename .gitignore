@@ -12,3 +12,4 @@ venv/
 
 # Exclude log files
 *.log
+*.mp4
