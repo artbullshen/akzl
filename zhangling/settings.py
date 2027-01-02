@@ -27,54 +27,39 @@ SECRET_KEY = 'django-insecure-7_78%t0$s7i&(h#n)$e#zd8ry6+7ew)hxt0)*d(sjtn#)ufna@
 
 
 
-# ============== 服务器环境（PythonAnywhere）==================
-if 'PYTHONANYWHERE_DOMAIN' in os.environ:
-    # 1. 允许访问的域名（PythonAnywhere 分配的固定域名）
-    ALLOWED_HOSTS = ['akzl.pythonanywhere.com']
+# ============== 阿里云生产环境 ==================
+if os.environ.get("DJANGO_ENV") == "production":
+    # 1. 允许访问的域名和IP
+    ALLOWED_HOSTS = ["47.111.120.6", "172.31.252.204", "akzl.cn", "www.akzl.cn"]
     # 2. 禁用 DEBUG 模式（避免泄露敏感信息）
     DEBUG = False
-    # 3. 静态文件配置（核心！不然样式会丢）
-    STATIC_URL = '/static/'
-    STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')  # 服务器收集静态文件的目标目录
+    # 3. 静态文件配置
+    STATIC_URL = "/static/"
+    STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
     STATICFILES_DIRS = [
-        os.path.join(BASE_DIR, 'statics'),  # 本地自定义静态文件目录（手动创建）
+        os.path.join(BASE_DIR, "statics"),
     ]
-
     # 4. 媒体文件配置（用户上传的图片、文件）
-    MEDIA_URL = '/media/'
-    MEDIA_ROOT = os.path.join(BASE_DIR, 'media')  # 媒体文件存放路径
-
-    # 5. 数据库配置（免费版仅支持 SQLite，不用额外装）
+    MEDIA_URL = "/media/"
+    MEDIA_ROOT = os.path.join(BASE_DIR, "media")
+    # 5. 数据库配置
     DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": os.path.join(BASE_DIR, "db.sqlite3"),
         }
     }
 
-
-# ===================== 本地开发环境=====================
+# ===================== 本地开发环境 =====================
 else:
-    ALLOWED_HOSTS = ['47.111.120.6', '172.31.252.204', 'localhost', '127.0.0.1', 'akzl.cn', 'www.akzl.cn']
+    ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
     DEBUG = True
-    # 本地数据库配置（比如 MySQL，保持你原来的就行）
-
     DATABASES = {
-        'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
         }
     }
-
-
-
-
-
-
-
-
-# DEBUG = True
-
 # ALLOWED_HOSTS = []
 
 
